@@ -1588,7 +1588,12 @@ input {
    ========================================================================== */
 .pre-footer {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pre-footer > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .pre-footer-dark {
@@ -1599,9 +1604,15 @@ input {
 
 .pre-footer-dark-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
+  width: 100%;
   max-width: 620px;
   margin-inline: auto;
+}
+
+.pre-footer-dark-grid > * {
+  min-width: 0;
 }
 
 .pre-footer-logo {
@@ -1696,8 +1707,9 @@ input {
 
 .footer-links-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  width: 100%;
   max-width: 620px;
   margin-inline: auto;
 }
@@ -1757,13 +1769,17 @@ input {
 
 @media (min-width: 640px) {
   .pre-footer-dark-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-links-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .pre-footer {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
