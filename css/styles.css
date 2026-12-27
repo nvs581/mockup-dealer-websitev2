@@ -413,9 +413,14 @@ input {
   padding-block: 0.5rem;
 }
 
+.brand-logo {
+  flex-shrink: 0;
+}
+
 .brand-logo img {
-  height: 32px;
+  height: 26px;
   width: auto;
+  object-fit: contain;
 }
 
 .mobile-bar-actions {
@@ -887,7 +892,8 @@ input {
 
 .banner-img {
   width: 100%;
-  height: clamp(220px, 42dvh, 480px);
+  aspect-ratio: 1280 / 413;
+  max-height: 480px;
   object-fit: cover;
 }
 
@@ -958,8 +964,8 @@ input {
 
 @media (min-width: 768px) {
   .promotion-bg {
-    top: 8%;
-    bottom: 8%;
+    top: 14%;
+    bottom: 14%;
     height: auto;
     background: url("../images/panorama-bg.png") center right / cover no-repeat;
   }
@@ -971,7 +977,7 @@ input {
   }
 
   .promotion-content {
-    padding-block: 2rem;
+    padding-block: 1.5rem;
   }
 
   .display-heading {
@@ -1087,17 +1093,17 @@ input {
   position: relative;
   min-width: 0;
   max-width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .carousel-controls {
-  position: absolute;
-  top: 42%;
-  inset-inline: 0.25rem;
+  order: 3;
   display: flex;
-  justify-content: space-between;
-  transform: translateY(-50%);
-  pointer-events: none;
-  z-index: 3;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }
 
 .carousel-btn {
@@ -1108,13 +1114,13 @@ input {
   height: 40px;
   border: 1px solid var(--color-border);
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: #fff;
   color: var(--color-dark);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  pointer-events: auto;
   touch-action: manipulation;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .carousel-btn:hover {
@@ -1124,12 +1130,13 @@ input {
 }
 
 .carousel--dark .carousel-btn {
-  background-color: rgba(40, 40, 40, 0.9);
+  background-color: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.25);
   color: #fff;
 }
 
 .carousel-track {
+  order: 1;
   display: flex;
   gap: 1.25rem;
   overflow-x: auto;
@@ -1151,11 +1158,12 @@ input {
 }
 
 .carousel-markers {
+  order: 2;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 0.25rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .carousel-marker {
@@ -1639,6 +1647,13 @@ input {
   font-size: 1.15rem;
   font-weight: 700;
   color: #fff;
+}
+
+.footer-phone img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .footer-phone:hover {
