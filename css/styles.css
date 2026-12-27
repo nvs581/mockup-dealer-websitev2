@@ -960,29 +960,35 @@ input {
   .promotion-bg {
     top: 8%;
     bottom: 8%;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.38) 100%),
-      url("../images/panorama-bg.png") center / cover no-repeat;
+    height: auto;
+    background: url("../images/panorama-bg.png") center right / cover no-repeat;
   }
 
   .promotion-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    padding-block: 3.5rem;
+    gap: 2rem;
+    padding-block: 2.5rem;
   }
 
   .promotion-content {
-    padding-block: 3rem;
+    padding-block: 2rem;
+  }
+
+  .display-heading {
+    font-size: clamp(1.85rem, 1.2rem + 1.8vw, 3rem);
+    line-height: 1.1;
   }
 
   .promotion-links {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     max-width: none;
-    gap: 1.5rem 2rem;
+    gap: 1.75rem;
   }
 
   .promo-link {
-    min-width: 155px;
+    min-width: 145px;
+    font-size: 1rem;
   }
 
   .promotion-media {
@@ -991,10 +997,30 @@ input {
 
   .promotion-media img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
-    border-radius: var(--radius-sm);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+  }
+}
+
+@media (min-width: 1024px) {
+  .promotion-bg {
+    top: 17.5%;
+    bottom: 17.5%;
+    background-position: center;
+  }
+
+  .promotion-grid {
+    gap: 3rem;
+    padding-block: 4rem;
+  }
+
+  .promotion-content {
+    padding-block: 3rem;
+  }
+
+  .promo-link {
+    min-width: 185px;
+    font-size: 1.15rem;
   }
 }
 
