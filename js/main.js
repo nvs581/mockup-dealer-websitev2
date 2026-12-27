@@ -166,8 +166,30 @@ function initCarousels() {
       });
     }
 
-    prevBtn?.addEventListener("click", () => scrollToSlide(activeIndex - 1));
-    nextBtn?.addEventListener("click", () => scrollToSlide(activeIndex + 1));
+    function step(direction) {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 2) return;
+
+      const behavior = prefersReducedMotion.matches ? "instant" : "smooth";
+      if (direction === "next") {
+        if (track.scrollLeft >= maxScroll - 4) {
+          updateMarkers(0);
+          track.scrollTo({ left: 0, behavior });
+        } else {
+          scrollToSlide(activeIndex + 1);
+        }
+      } else {
+        if (track.scrollLeft <= 4) {
+          updateMarkers(slides.length - 1);
+          track.scrollTo({ left: maxScroll, behavior });
+        } else {
+          scrollToSlide(activeIndex - 1);
+        }
+      }
+    }
+
+    prevBtn?.addEventListener("click", () => step("previous"));
+    nextBtn?.addEventListener("click", () => step("next"));
 
     let rafId = null;
     track.addEventListener(
